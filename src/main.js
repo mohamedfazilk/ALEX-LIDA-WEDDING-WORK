@@ -138,6 +138,17 @@ function initAudioPlayer() {
     document.removeEventListener('click', handleFirstInteraction);
   };
   document.addEventListener('click', handleFirstInteraction, { once: true });
+
+  // Pause background music when wedding video is played
+  const weddingVideo = document.getElementById('wedding-video');
+  if (weddingVideo) {
+    weddingVideo.addEventListener('play', () => {
+      if (isPlaying) {
+        pauseAudio();
+        showToast('🎬 Paused music for video');
+      }
+    });
+  }
 }
 
 // --------------------------------------------------------------------------
