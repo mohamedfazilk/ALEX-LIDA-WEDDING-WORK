@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Aadil & Shifa Wedding Portfolio - Beige Theme (#EDE8D0) Stylesheet
+   Alex & Lida Wedding Celebration - Beige Theme (#EDE8D0) Stylesheet
    ========================================================================== */
 
 /* CSS Custom Properties / Color Palette */
@@ -28,15 +28,12 @@
   --border-gold: rgba(197, 155, 39, 0.38);
   --border-gold-bright: rgba(212, 175, 55, 0.65);
   
-  /* Maroon subtle luxury touch (matches bride's outfit) */
-  --maroon-accent: #6B232E;
-
   /* Fonts */
   --font-display: 'Playfair Display', Georgia, serif;
   --font-script: 'Alex Brush', cursive;
   --font-cinzel: 'Cinzel', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
 
   /* Shadows & Glows */
   --shadow-subtle: 0 4px 20px rgba(45, 35, 25, 0.06);
@@ -207,7 +204,9 @@ body.beige-theme {
   box-shadow: 0 12px 35px rgba(45, 35, 25, 0.12), var(--shadow-gold);
 }
 
-/* HERO SECTION */
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
 .hero-section {
   position: relative;
   min-height: 100vh;
@@ -268,20 +267,12 @@ body.beige-theme {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
-/* Bismillah Header */
+/* Family Header */
 .bismillah-header {
-  margin-bottom: 8px;
-}
-
-.arabic-text-bismillah {
-  font-family: var(--font-arabic);
-  font-size: 2.2rem;
-  color: var(--gold-light);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-  letter-spacing: 0.05em;
+  margin-bottom: 4px;
 }
 
 .header-divider {
@@ -291,9 +282,10 @@ body.beige-theme {
   gap: 12px;
   margin-top: 8px;
   color: var(--gold-light);
-  font-size: 0.75rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.85rem;
   letter-spacing: 0.25em;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
@@ -304,7 +296,16 @@ body.beige-theme {
   background: linear-gradient(to right, transparent, var(--gold-light), transparent);
 }
 
-/* Couple Names */
+.header-sub-invitation {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-top: 6px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Couple Names: Alex & Lida */
 .main-title {
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 8vw, 6.2rem);
@@ -336,11 +337,11 @@ body.beige-theme {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
-/* Quranic Verse Card */
+/* Scripture Verse Card */
 .quran-card {
   max-width: 580px;
   padding: 22px 28px;
-  margin-top: 10px;
+  margin-top: 8px;
   background: rgba(35, 27, 20, 0.68);
   border: 1px solid rgba(212, 175, 55, 0.5);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), var(--shadow-gold);
@@ -349,14 +350,15 @@ body.beige-theme {
 .quran-verse {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--text-cream);
   line-height: 1.7;
 }
 
 .quran-ref {
   margin-top: 10px;
-  font-size: 0.75rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
   letter-spacing: 0.28em;
   color: var(--gold-bright);
   font-weight: 600;
@@ -364,16 +366,16 @@ body.beige-theme {
 
 /* Hero Date Badge */
 .hero-date-badge .date-text {
-  font-size: 0.85rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.25em;
   color: var(--text-dark);
   background: rgba(253, 250, 242, 0.88);
   padding: 8px 24px;
   border-radius: 30px;
   border: 1px solid var(--gold-primary);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  text-shadow: none;
 }
 
 .scroll-down-indicator {
@@ -402,7 +404,9 @@ body.beige-theme {
   60% { transform: translateY(-4px); }
 }
 
-/* SOLICIT INVITATION SECTION */
+/* ==========================================================================
+   SOLICIT INVITATION SECTION
+   ========================================================================== */
 .solicit-section {
   position: relative;
   background-color: var(--bg-beige);
@@ -422,8 +426,8 @@ body.beige-theme {
   margin: 0 auto 24px;
 }
 
-.arabic-salam {
-  font-family: var(--font-arabic);
+.verse-lead-title {
+  font-family: var(--font-display);
   font-size: 2.2rem;
   color: var(--gold-primary);
   font-weight: 700;
@@ -472,10 +476,6 @@ body.beige-theme {
   margin: 28px auto;
   background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
 }
-.gold-gradient-divider.small {
-  width: 80px;
-  margin: 16px auto;
-}
 
 .couple-solicit-names {
   font-family: var(--font-script);
@@ -492,7 +492,9 @@ body.beige-theme {
   margin: 0 10px;
 }
 
-/* COUNTDOWN & DETAILS SECTION */
+/* ==========================================================================
+   COUNTDOWN & DETAILS SECTION
+   ========================================================================== */
 .countdown-section {
   background-color: var(--bg-beige);
   padding: 80px 20px;
@@ -520,7 +522,7 @@ body.beige-theme {
 .hijri-date {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: var(--gold-primary);
   margin-top: 4px;
 }
@@ -681,8 +683,10 @@ body.beige-theme {
   transform: translateY(-2px);
 }
 
-/* PHOTO GALLERY SECTION */
-.gallery-section {
+/* ==========================================================================
+   WISHES WALL SECTION
+   ========================================================================== */
+.wishes-section {
   background-color: var(--bg-beige);
   padding: 80px 20px;
   border-top: 1px solid var(--border-gold);
@@ -693,64 +697,6 @@ body.beige-theme {
   font-size: clamp(2rem, 4vw, 3.2rem);
   color: var(--text-dark);
   text-align: center;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-top: 40px;
-}
-
-.gallery-card {
-  position: relative;
-  overflow: hidden;
-  height: 320px;
-  cursor: pointer;
-}
-
-.gallery-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.gallery-card:hover img {
-  transform: scale(1.08);
-}
-
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(35, 27, 20, 0.85) 0%, transparent 60%);
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.gallery-card:hover .gallery-overlay {
-  opacity: 1;
-}
-
-.gallery-text h3 {
-  font-family: var(--font-display);
-  color: var(--gold-light);
-  font-size: 1.3rem;
-}
-
-.gallery-text p {
-  color: var(--text-cream);
-  font-size: 0.85rem;
-}
-
-/* WISHES WALL SECTION */
-.wishes-section {
-  background-color: var(--bg-beige);
-  padding: 80px 20px;
-  border-top: 1px solid var(--border-gold);
 }
 
 .wishes-grid {
@@ -805,7 +751,9 @@ body.beige-theme {
   margin-top: 20px;
 }
 
-/* FOOTER */
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 .site-footer {
   background-color: var(--bg-dark-mocha);
   color: var(--text-cream);
@@ -849,7 +797,9 @@ body.beige-theme {
   margin-top: 24px;
 }
 
-/* MODAL STYLES */
+/* ==========================================================================
+   MODAL & LIGHTBOX STYLES
+   ========================================================================== */
 .modal-overlay, .lightbox-overlay {
   position: fixed;
   inset: 0;
@@ -949,7 +899,7 @@ body.beige-theme {
   width: 100%;
 }
 
-/* LIGHTBOX */
+/* Lightbox */
 .lightbox-content {
   position: relative;
   max-width: 90vw;
@@ -983,7 +933,7 @@ body.beige-theme {
   cursor: pointer;
 }
 
-/* TOAST NOTIFICATION */
+/* Toast */
 .toast-container {
   position: fixed;
   top: 24px;
@@ -1015,15 +965,9 @@ body.beige-theme {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Animation Utility Classes */
-.fade-in {
-  animation: fadeIn 1.2s ease forwards;
-}
-
-.fade-in-up {
-  animation: fadeInUp 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-}
-
+/* Animations */
+.fade-in { animation: fadeIn 1.2s ease forwards; }
+.fade-in-up { animation: fadeInUp 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
 .delay-1 { animation-delay: 0.3s; }
 .delay-2 { animation-delay: 0.6s; }
 
@@ -1043,7 +987,7 @@ body.beige-theme {
     padding-top: 40px;
   }
   .main-title {
-    font-size: 3rem;
+    font-size: 3.2rem;
   }
   .quran-card {
     padding: 16px 20px;

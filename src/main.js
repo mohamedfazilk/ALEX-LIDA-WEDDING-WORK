@@ -1,5 +1,5 @@
 // ==========================================================================
-// Aadil & Shifa Wedding Portfolio - Interactive JavaScript Engine
+// Alex & Lida Wedding Celebration - Interactive JavaScript Engine
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // --------------------------------------------------------------------------
-// 1. LIVE COUNTDOWN TIMER (Target: October 11, 2026 at 11:00 AM)
+// 1. LIVE COUNTDOWN TIMER (Target: December 16, 2026 at 11:00 AM)
 // --------------------------------------------------------------------------
 function initCountdown() {
-  const targetDate = new Date('October 11, 2026 11:00:00').getTime();
+  const targetDate = new Date('December 16, 2026 11:00:00').getTime();
 
   const daysEl = document.getElementById('count-days');
   const hoursEl = document.getElementById('count-hours');
@@ -51,18 +51,18 @@ function initCountdown() {
 }
 
 // --------------------------------------------------------------------------
-// 2. AUDIO PLAYER WITH UPLOADED BARAKALLAH MP3 (Loops 1:12 to 1:30 min)
+// 2. AUDIO PLAYER WITH SOFT INSTRUMENTAL LOOP
 // --------------------------------------------------------------------------
 function initAudioPlayer() {
   const audioBtn = document.getElementById('audio-toggle-btn');
   const playingIcon = document.getElementById('audio-icon-playing');
   const mutedIcon = document.getElementById('audio-icon-muted');
 
-  const bgAudio = new Audio('/audio/Barakallah(KoshalWorld.Com).mp3');
+  const bgAudio = new Audio('/audio/Two Hearts, One Promise  Christian Wedding Song.mp3');
   bgAudio.loop = true;
-  bgAudio.volume = 0.8;
-  const START_TIME = 72; // 1:12 min (72 seconds)
-  const END_TIME = 90;   // 1:30 min (90 seconds)
+  bgAudio.volume = 0.65;
+  const START_TIME = 15; // Soft chorus loop
+  const END_TIME = 90;
 
   let isPlaying = false;
 
@@ -81,7 +81,7 @@ function initAudioPlayer() {
       isPlaying = true;
       updateUI(true);
     }).catch(err => {
-      console.log('Autoplay blocked, waiting for user click:', err);
+      console.log('Autoplay waiting for user interaction:', err);
     });
   }
 
@@ -116,22 +116,21 @@ function initAudioPlayer() {
     }
   }
 
-  // Initial UI state set to muted until played
   updateUI(false);
 
   if (audioBtn) {
-    audioBtn.addEventListener('click', () => {
+    audioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (isPlaying) {
         pauseAudio();
         showToast('🔇 Audio muted');
       } else {
         playAudio();
-        showToast('🎵 Playing "Barakallah" (1:12 - 1:30)');
+        showToast('🎵 Playing wedding music');
       }
     });
   }
 
-  // Auto-play on first click anywhere on page if not already playing
   const handleFirstInteraction = () => {
     if (!isPlaying) {
       playAudio();
@@ -149,10 +148,11 @@ function initCalendarGenerator() {
   if (!calBtn) return;
 
   calBtn.addEventListener('click', () => {
-    const title = encodeURIComponent('Aadil & Shifa Wedding Celebration');
-    const details = encodeURIComponent('We warmly invite you to celebrate the marriage of Aadil & Shifa at Qamar Palace, Kallumpuram.');
-    const location = encodeURIComponent('Qamar Palace, Kallumpuram');
-    const dates = '20261011T053000Z/20261011T093000Z'; // UTC equivalent of 11:00 AM - 3:00 PM IST
+    const title = encodeURIComponent('Alex & Lida - Wedding Celebration');
+    const details = encodeURIComponent('Two shall become one, and what God has joined together, let no one separate (Matthew 19:6).\n\nTogether with their families, Alex & Lida request the honour of your presence at their wedding.');
+    const location = encodeURIComponent('Trini Convention Centre, Adoor');
+    // Wednesday 16 Dec 2026 11:00 AM IST (05:30 UTC) to 3:00 PM IST (09:30 UTC)
+    const dates = '20261216T053000Z/20261216T093000Z';
 
     const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
     window.open(googleCalUrl, '_blank');
@@ -168,7 +168,7 @@ function initCopyInvitation() {
   if (!copyBtn) return;
 
   copyBtn.addEventListener('click', () => {
-    const inviteText = `✨ Wedding Invitation: Aadil & Shifa ✨\n\nTogether with their families, we cordially solicit your prayers and presence on the marriage of Aadil with Shifa.\n\n📅 Date: Sunday, 11 October 2026\n⏰ Lunch: 11:00 AM – 3:00 PM\n📍 Venue: Qamar Palace, Kallumpuram\n\nMap Link: https://www.google.com/maps/search/?api=1&query=Qamar+Palace+Kallumpuram\n\nWebsite: https://adhil-shifa-wedding.vercel.app/`;
+    const inviteText = `✨ Wedding Invitation: Alex & Lida ✨\n\n"Two shall become one, and what God has joined together, let no one separate." — Matthew 19:6\n\nTogether with their families, Alex & Lida request the honour of your presence at their wedding.\n\n📅 Date: Wednesday, 16 December 2026\n⏰ Time: At 11.00 AM\n📍 Venue: TRINI CONVENTION CENTRE, ADOOR\n\nJoin us in prayer & celebration on our special day!\n\nMap Link: https://www.google.com/maps/search/?api=1&query=Trini+Convention+Centre+Adoor`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(inviteText).then(() => {
@@ -248,7 +248,7 @@ function initRSVPModal() {
 
       rsvpForm.reset();
       closeModal();
-      showToast('💖 Thank you! Your wish & RSVP have been received.');
+      showToast('💖 Thank you! Your wishes have been received.');
     });
   }
 }
@@ -271,13 +271,32 @@ function appendWishCard(wish, animate = false) {
 }
 
 function saveWishToLocalStorage(wish) {
-  let wishes = JSON.parse(localStorage.getItem('aadil_shifa_wishes') || '[]');
+  let wishes = JSON.parse(localStorage.getItem('alex_lida_wishes') || '[]');
   wishes.unshift(wish);
-  localStorage.setItem('aadil_shifa_wishes', JSON.stringify(wishes));
+  localStorage.setItem('alex_lida_wishes', JSON.stringify(wishes));
 }
 
 function loadSavedWishes() {
-  const wishes = JSON.parse(localStorage.getItem('aadil_shifa_wishes') || '[]');
+  const defaultWishes = [
+    {
+      name: "Uncle George & Family",
+      status: "Joyfully Attending",
+      message: "May God abundantly bless your sacred union with enduring love and peace. Looking forward to celebrating with Alex & Lida!"
+    },
+    {
+      name: "Hannah & Robin",
+      status: "Joyfully Attending",
+      message: "Hearty congratulations Alex & Lida! What God has joined together, let no one separate. Wishing you both a lifetime of happiness!"
+    },
+    {
+      name: "Thomas & Susan",
+      status: "Sending Prayers",
+      message: "Wishing dearest Alex & Lida grace and joy on your wedding day and throughout your beautiful journey together."
+    }
+  ];
+
+  let stored = localStorage.getItem('alex_lida_wishes');
+  let wishes = stored ? JSON.parse(stored) : defaultWishes;
   wishes.forEach(wish => appendWishCard(wish, false));
 }
 
