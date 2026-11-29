@@ -145,6 +145,27 @@ function initAudioPlayer() {
     });
   }
 
+  // Open Invitation Welcome Overlay Handler
+  const welcomeOverlay = document.getElementById('welcome-overlay');
+  const openInvitationBtn = document.getElementById('open-invitation-btn');
+
+  function openInvitation() {
+    playAudio();
+    if (welcomeOverlay) {
+      welcomeOverlay.classList.add('opened');
+    }
+    if (weddingVideo) {
+      weddingVideo.play().catch(() => {});
+    }
+  }
+
+  if (openInvitationBtn) {
+    openInvitationBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation();
+    });
+  }
+
   // Ensure wedding video is permanently muted so it never plays sound
   const weddingVideo = document.getElementById('wedding-video');
   if (weddingVideo) {
