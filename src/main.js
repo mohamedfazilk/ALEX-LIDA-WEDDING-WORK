@@ -116,7 +116,21 @@ function initAudioPlayer() {
     }
   }
 
+  // Initial UI state
   updateUI(false);
+
+  // Attempt autoplay immediately on page load
+  playAudio();
+
+  // If blocked by browser autoplay policy, trigger immediately on first user micro-interaction
+  const unlockEvents = ['click', 'touchstart', 'touchend', 'scroll', 'wheel', 'pointerdown', 'keydown'];
+  const unlockAudio = () => {
+    if (!isPlaying) {
+      playAudio();
+    }
+    unlockEvents.forEach(evt => window.removeEventListener(evt, unlockAudio, { passive: true }));
+  };
+  unlockEvents.forEach(evt => window.addEventListener(evt, unlockAudio, { passive: true, once: true }));
 
   if (audioBtn) {
     audioBtn.addEventListener('click', (e) => {
@@ -131,13 +145,14 @@ function initAudioPlayer() {
     });
   }
 
-  const handleFirstInteraction = () => {
-    if (!isPlaying) {
-      playAudio();
-    }
-    document.removeEventListener('click', handleFirstInteraction);
-  };
-  document.addEventListener('click', handleFirstInteraction, { once: true });
+  // Ensure wedding video is permanently muted so it never plays sound
+  const weddingVideo = document.getElementById('wedding-video');
+  if (weddingVideo) {
+    weddingVideo.muted = true;
+    weddingVideo.defaultMuted = true;
+    weddingVideo.volume = 0;
+    weddingVideo.play().catch(() => {});
+  }
 }
 
 // --------------------------------------------------------------------------
